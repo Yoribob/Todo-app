@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Todo, TodoItemProps } from "./types";
-import "../public/App.css";
+import "./App.css";
 
 function TodoItem({ todo, onToggle, onDelete, clearIsNew }: TodoItemProps) {
   return (
