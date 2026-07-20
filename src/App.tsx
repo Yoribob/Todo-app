@@ -1,6 +1,36 @@
 import { useState } from "react";
-import type { Todo } from "./types";
+import type { Todo, TodoItemProps } from "./types";
 import "../public/App.css"
+
+function TodoItem({todo, onToggle, onDelete, clearIsNew} : TodoItemProps ) {
+  return (
+    <li
+            className={[
+              "todo_element",
+              todo.removing ? "removing" : "",
+              todo.isNew ? "pop-in" : "",
+            ].filter(Boolean).join(" ")}
+            onAnimationEnd={() => {
+              if (todo.isNew) clearIsNew(todo.id);
+            }}
+          >
+            <span className={todo.done ? "todo-text done" : "todo-text"}>
+              {todo.text}
+            </span>
+            <div className="todo_actions">
+              <input
+                className="todo_actions__done"
+                type="checkbox"
+                checked={todo.done}
+                onChange={() => onToggle(todo.id)}
+              />
+              <button className="delete-btn" onClick={() => onDelete(todo.id)}>
+                Delete
+              </button>
+            </div>
+          </li>
+  )
+}
 
 function Counter() {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -58,32 +88,7 @@ function Counter() {
       </div>
       <ul className="todo-list">
         {sortedTodos.map((todo) => (
-          <li
-            key={todo.id}
-            className={[
-              "todo_element",
-              todo.removing ? "removing" : "",
-              todo.isNew ? "pop-in" : "",
-            ].filter(Boolean).join(" ")}
-            onAnimationEnd={() => {
-              if (todo.isNew) clearIsNew(todo.id);
-            }}
-          >
-            <span className={todo.done ? "todo-text done" : "todo-text"}>
-              {todo.text}
-            </span>
-            <div className="todo_actions">
-              <input
-                className="todo_actions__done"
-                type="checkbox"
-                checked={todo.done}
-                onChange={() => toggleDone(todo.id)}
-              />
-              <button className="delete-btn" onClick={() => deleteTodo(todo.id)}>
-                Delete
-              </button>
-            </div>
-          </li>
+          <TodoItem key = {todo.id} todo={todo} onToggle={toggleDone} onDelete={deleteTodo} clearIsNew={clearIsNew}/>
         ))}
       </ul>
     </div>

@@ -5,3 +5,10 @@ export interface Todo {
   removing?: boolean;
   isNew?: boolean;
 }
+
+export interface TodoItemProps {
+  todo: Todo;
+  onToggle: (id: string) => void;
+  onDelete: (id: string) => void;
+  clearIsNew: (id: string) => void;
+}
